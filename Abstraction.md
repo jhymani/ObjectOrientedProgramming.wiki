@@ -1,10 +1,11 @@
 Definition
+
 Abstraction - Abstraction is a fundamental concept in object-oriented programming (OOP) that involves hiding the internal details of an application from the outside world. It's a way to simplify interactions with objects by only showing the necessary features, which can make programming more efficient and intuitive.
 
 ![abstraction](https://github.com/user-attachments/assets/cdfafd3d-4578-45eb-95f9-536a5ef3cc7d)
 
 e.g
-#include <iostream>
+```#include <iostream>
 using namespace std;
 
 // Abstract class
