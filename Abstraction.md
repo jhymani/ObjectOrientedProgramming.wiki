@@ -42,7 +42,3 @@ int main() {
 
     return 0;
 }
-Key Points:
-Shape is an abstract class with a pure virtual method draw().
-Circle and Rectangle are concrete classes that implement draw().
-This demonstrates abstraction by focusing on the high-level draw() behavior.
