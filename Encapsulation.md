@@ -1,6 +1,4 @@
-Definition
-
-1.  Encapsulation - Encapsulation is one of the fundamental concepts of Object-Oriented Programming (OOP) that refers to the bundling of data (variables) and methods (functions) that operate on the data into a single unit or class. It also restricts direct access to some of an object's components, which is a means of preventing unintended interference and misuse of data. This is often achieved through access modifiers such as private, protected, and public, which define the level of access to the data.
+ Encapsulation - Encapsulation is one of the fundamental concepts of Object-Oriented Programming (OOP) that refers to the bundling of data (variables) and methods (functions) that operate on the data into a single unit or class. It also restricts direct access to some of an object's components, which is a means of preventing unintended interference and misuse of data. This is often achieved through access modifiers such as private, protected, and public, which define the level of access to the data.
    
 ![Your-paragraph-text--59-](https://github.com/user-attachments/assets/c9e96748-dfa7-42b0-b7b9-94e577e3ebc6)
 
