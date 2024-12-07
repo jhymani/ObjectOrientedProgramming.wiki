@@ -140,16 +140,4 @@ int main() {
 
 In this example, `IShape` acts as an interface with two pure virtual functions: `draw()` and `area()`. Both `Circle` and `Rectangle` classes must implement these functions.
 
-### Differences Between Abstract Classes and Interfaces:
-1. **Abstract Classes**:
-   - Can have both regular and pure virtual functions.
-   - Can have member variables.
-   - Supports partial implementation (some functions can be defined in the abstract class).
-
-2. **Interfaces**:
-   - All functions are pure virtual (abstract).
-   - No member variables.
-   - Derived classes must provide full implementation of all methods.
-
-
 ![1630821952261](https://github.com/user-attachments/assets/3fc2a4a3-ce15-4e64-a668-20475305a3f7)
