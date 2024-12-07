@@ -69,7 +69,7 @@ In C++, there is no distinct keyword for "interface" like in some other language
 - All functions are pure virtual.
 - No member variables or regular methods exist.
 
-#### Key Features:
+Key Features:
 - All methods are pure virtual.
 - Derived classes must implement all methods of the interface.
 
