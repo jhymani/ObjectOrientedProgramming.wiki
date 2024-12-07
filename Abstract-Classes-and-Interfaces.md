@@ -73,7 +73,7 @@ Key Features:
 - All methods are pure virtual.
 - Derived classes must implement all methods of the interface.
 
-#### Example of an Interface in C++:
+#### Example of an Interface:
 
 ```
 #include <iostream>
