@@ -5,15 +5,17 @@ Design patterns in Object-Oriented Programming (OOP) are general, reusable solut
 
 3 Examples:
 
-1.  Creational Design Patterns
+1.**Creational Design Patterns**
+
 Creational patterns deal with object creation mechanisms. They abstract the instantiation process to make a system independent of how objects are created, composed, and represented.
 
+Example:
 **Singleton Pattern**
 The Singleton pattern ensures that a class has only one instance and provides a global point of access to that instance.
 
 **Example (C++ Singleton):**
 
-```cpp
+```
 #include <iostream>
 using namespace std;
 
@@ -55,10 +57,12 @@ int main() {
 }
 ```
 
-2. **Structural Design Patterns
+2. **Structural Design Patterns**
 Structural patterns focus on class and object composition. They define ways to compose objects to form larger structures while keeping these structures flexible and efficient.
 
-Example: Adapter Pattern
+Example
+
+**Adapter Pattern**
 The Adapter pattern allows incompatible interfaces to work together by acting as a bridge between two interfaces that otherwise wouldn't be able to communicate.
 
 Code Example:
