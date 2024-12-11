@@ -11,35 +11,90 @@ A **method** is a function that is defined inside a class and operates on the ob
 #include <iostream>
 using namespace std;
 
-class MyClass {
+class Car {
 private:
-    int data;
+    int fuel;           // Attribute: current fuel level
+    int maxSpeed;       // Attribute: maximum speed of the car
+    int speed;          // Attribute: current speed of the car
+    int mileage;        // Attribute: car mileage (total distance driven)
 
 public:
-    // Constructor
-    MyClass(int value) : data(value) {}
+    int wheels;         // Data member: number of wheels
+    int bumper;         // Data member: number of bumpers
+    int exhaust;        // Data member: number of exhausts
 
-    // Instance Method
-    void displayData() {
-        cout << "Data: " << data << endl;
+    // Constructor to initialize attributes and data members
+    Car(int f, int maxSpd, int w, int b, int e) : fuel(f), maxSpeed(maxSpd), speed(0), mileage(0), wheels(w), bumper(b), exhaust(e) {}
+
+    // Method to set the car's speed
+    void setSpeed(int spd) {
+        if (spd <= maxSpeed) {
+            speed = spd;
+        } else {
+            cout << "Speed exceeds max speed of " << maxSpeed << " km/h!" << endl;
+        }
     }
 
-    // Static Method
-    static void staticMethod() {
-        cout << "This is a static method." << endl;
+    // Method to get the current speed of the car
+    int getSpeed() const {
+        return speed;
+    }
+
+    // Method to refuel the car
+    void refuel(int fuelAmount) {
+        fuel += fuelAmount;
+        cout << "Refueled! Current fuel: " << fuel << " liters." << endl;
+    }
+
+    // Method to get the current fuel level
+    int getFuel() const {
+        return fuel;
+    }
+
+    // Method to simulate driving the car and reduce fuel
+    void drive(int distance) {
+        if (fuel > 0) {
+            mileage += distance;
+            fuel -= distance / 10;  // Assume 10 km per liter of fuel
+            if (fuel < 0) fuel = 0;
+            cout << "Driven " << distance << " km. Fuel remaining: " << fuel << " liters." << endl;
+        } else {
+            cout << "Not enough fuel to drive!" << endl;
+        }
+    }
+
+    // Method to check the car's mileage
+    int getMileage() const {
+        return mileage;
+    }
+
+    // Method representing the engine status
+    void engine() const {
+        if (fuel > 0) {
+            cout << "Engine is running." << endl;
+        } else {
+            cout << "Engine is off due to no fuel." << endl;
+        }
     }
 };
 
 int main() {
-    MyClass obj(42);    // Creating an object
-    obj.displayData();   // Calling instance method
+    // Creating a car object
+    Car myCar(50, 180, 4, 2, 1);  // Initial fuel 50 liters, maxSpeed 180 km/h, 4 wheels, 2 bumpers, 1 exhaust
 
-    MyClass::staticMethod();  // Calling static method
+    // Using member functions
+    myCar.setSpeed(120);
+    cout << "Current Speed: " << myCar.getSpeed() << " km/h" << endl;
+
+    myCar.refuel(20);  // Refuel the car
+    myCar.engine();    // Check engine status
+
+    myCar.drive(100);  // Drive the car for 100 km
+    cout << "Mileage: " << myCar.getMileage() << " km" << endl;
+
     return 0;
 }
 ```
-- `displayData()`: An **instance method** that accesses and prints the object's `data`.
-- `staticMethod()`: A **static method** that can be called without an object, directly through the class.
 
 ![C++_OOPs_Example2](https://github.com/user-attachments/assets/a88b5ca1-b322-4001-a60e-82c34451d299)
 
