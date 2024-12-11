@@ -3,11 +3,7 @@ Design patterns in Object-Oriented Programming (OOP) are general, reusable solut
 ![1679742454813](https://github.com/user-attachments/assets/f5ae3e95-fc69-4673-b7e7-9c507e9b5016)
 
 
-3 Examples:
-
-1.**Creational Design Patterns**
-
-Creational patterns deal with object creation mechanisms. They abstract the instantiation process to make a system independent of how objects are created, composed, and represented.
+1.**Creational Design Patterns**: deal with object creation mechanisms. They abstract the instantiation process to make a system independent of how objects are created, composed, and represented.
 
 Example:
 **Singleton Pattern**
@@ -57,8 +53,7 @@ int main() {
 }
 ```
 
-2. **Structural Design Patterns**
-Structural patterns focus on class and object composition. They define ways to compose objects to form larger structures while keeping these structures flexible and efficient.
+2. **Structural Design Patterns** : focus on class and object composition. They define ways to compose objects to form larger structures while keeping these structures flexible and efficient.
 
 Example
 
@@ -195,7 +190,3 @@ int main() {
     return 0;
 }
 ```
-
-- **Singleton**: Ensures a class has only one instance.
-- **Factory**: Defines an interface for creating objects, allowing subclasses to decide which class to instantiate.
-- **Observer**: Establishes a dependency between objects where one object changes and notifies all its dependents.
