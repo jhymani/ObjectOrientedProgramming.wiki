@@ -1,5 +1,7 @@
 Design patterns in Object-Oriented Programming (OOP) are general, reusable solutions to common problems in software programming. It is a software infrastructure made up of a small number of classes that is used to solve a technical problem. 
 
+
+
 ![1679742454813](https://github.com/user-attachments/assets/f5ae3e95-fc69-4673-b7e7-9c507e9b5016)
 
 
@@ -133,63 +135,46 @@ using namespace std;
 // Observer interface
 class Observer {
 public:
-    virtual void update(int value) = 0;
+    virtual void update(int state) = 0;
 };
 
 // Subject class
 class Subject {
-private:
     vector<Observer*> observers;
     int state;
-
 public:
-    void addObserver(Observer* observer) {
-        observers.push_back(observer);
+    void attach(Observer* obs) {
+        observers.push_back(obs);
     }
-
-    void setState(int value) {
-        state = value;
-        notifyAllObservers();
+    void setState(int newState) {
+        state = newState;
+        notifyAll();
     }
-
-    void notifyAllObservers() {
-        for (Observer* observer : observers) {
-            observer->update(state);
-        }
+    void notifyAll() {
+        for (Observer* obs : observers)
+            obs->update(state);
     }
 };
 
-// Concrete Observers
-class ConcreteObserver1 : public Observer {
+// Concrete Observer
+class ConcreteObserver : public Observer {
 public:
-    void update(int value) override {
-        cout << "ConcreteObserver1: New State is " << value << endl;
-    }
-};
-
-class ConcreteObserver2 : public Observer {
-public:
-    void update(int value) override {
-        cout << "ConcreteObserver2: New State is " << value << endl;
+    void update(int state) override {
+        cout << "Observer: State changed to " << state << endl;
     }
 };
 
 int main() {
     Subject subject;
+    ConcreteObserver observer1, observer2;
+    
+    subject.attach(&observer1);
+    subject.attach(&observer2);
 
-    // Create observers
-    ConcreteObserver1 observer1;
-    ConcreteObserver2 observer2;
-
-    // Register observers with the subject
-    subject.addObserver(&observer1);
-    subject.addObserver(&observer2);
-
-    // Change subject state and notify observers
-    subject.setState(10);
-    subject.setState(20);
-
+    subject.setState(5);  // Notifies both observers
     return 0;
+}
+
 }
 
 ```
