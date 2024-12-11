@@ -5,7 +5,10 @@ Design patterns in Object-Oriented Programming (OOP) are general, reusable solut
 
 3 Examples:
 
-1. **Singleton Pattern**
+1.  Creational Design Patterns
+Creational patterns deal with object creation mechanisms. They abstract the instantiation process to make a system independent of how objects are created, composed, and represented.
+
+**Singleton Pattern**
 The Singleton pattern ensures that a class has only one instance and provides a global point of access to that instance.
 
 **Example (C++ Singleton):**
@@ -52,71 +55,75 @@ int main() {
 }
 ```
 
-2. **Factory Pattern**
-The Factory pattern provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created.
+2. **Structural Design Patterns
+Structural patterns focus on class and object composition. They define ways to compose objects to form larger structures while keeping these structures flexible and efficient.
 
-**Example (C++ Factory):**
+Example: Adapter Pattern
+The Adapter pattern allows incompatible interfaces to work together by acting as a bridge between two interfaces that otherwise wouldn't be able to communicate.
 
-```cpp
+Code Example:
+
+
+```
 #include <iostream>
 using namespace std;
 
-// Base class
-class Shape {
+// Target interface (what the client expects)
+class Target {
 public:
-    virtual void draw() const = 0;
-};
-
-// Derived classes
-class Circle : public Shape {
-public:
-    void draw() const override {
-        cout << "Drawing a circle" << endl;
+    virtual void request() {
+        cout << "Target request called" << endl;
     }
 };
 
-class Rectangle : public Shape {
+// Adaptee (has an incompatible interface)
+class Adaptee {
 public:
-    void draw() const override {
-        cout << "Drawing a rectangle" << endl;
+    void specificRequest() {
+        cout << "Adaptee specific request" << endl;
     }
 };
 
-// Factory class
-class ShapeFactory {
+// Adapter class (adapts Adaptee to Target)
+class Adapter : public Target {
+private:
+    Adaptee* adaptee;
+
 public:
-    Shape* createShape(const string& type) {
-        if (type == "Circle") {
-            return new Circle();
-        } else if (type == "Rectangle") {
-            return new Rectangle();
-        }
-        return nullptr;
+    Adapter(Adaptee* a) : adaptee(a) {}
+
+    void request() override {
+        // Translate request to the Adaptee's specificRequest
+        adaptee->specificRequest();
     }
 };
 
 int main() {
-    ShapeFactory factory;
+    Adaptee* adaptee = new Adaptee();
+    Target* target = new Adapter(adaptee);
+    
+    target->request();  // Output: Adaptee specific request
 
-    Shape* shape1 = factory.createShape("Circle");
-    Shape* shape2 = factory.createShape("Rectangle");
-
-    shape1->draw();  // Output: Drawing a circle
-    shape2->draw();  // Output: Drawing a rectangle
-
-    delete shape1;
-    delete shape2;
-
+    delete adaptee;
+    delete target;
     return 0;
 }
+
 ```
+
+Explanation:
+
+The Adapter class translates the interface of Adaptee (which has a different method name) to what Target expects.
+This allows Adaptee to be used where Target is required without modifying existing code.
+
 
 3. **Observer Pattern**
 The Observer pattern defines a one-to-many relationship, where changes in one object (the **subject**) trigger updates in other dependent objects (the **observers**).
 
 **Example (C++ Observer):**
 
-```cpp
+
+```
 #include <iostream>
 #include <vector>
 using namespace std;
