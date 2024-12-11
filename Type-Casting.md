@@ -26,15 +26,8 @@
      - **`reinterpret_cast`**: Used for low-level casts, often involving pointers.
 
    
-   ```
-   int i = 10;
-   float f = static_cast<float>(i);  // Static cast from int to float
+![1570966814205](https://github.com/user-attachments/assets/524a5f19-9dd3-4839-9fa6-a2d722987b2b)
 
-   const int c = 5;
-   int* p = const_cast<int*>(&c);  // Removing const qualifier
-  
-```
-![1570966814205](https://github.com/user-attachments/assets/0b99e88b-6912-4f02-b159-d2e8a68bdc75)
 
 **Example**:
 
