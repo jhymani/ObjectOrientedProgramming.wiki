@@ -6,7 +6,9 @@ A collection is a container that holds multiple items, typically of the same typ
 An iterator is an object that points to elements in a collection, allowing you to step through the items one by one. Iterators provide a standardized way to traverse collections (like arrays or STL containers) without needing to know the internal structure of the collection. They function like pointers, but offer more flexibility for working with different container types.
 
 
+
 ![iterators](https://github.com/user-attachments/assets/7f923e88-fa63-4f12-a758-1da1650f3fed)
+
 
 ---
 
