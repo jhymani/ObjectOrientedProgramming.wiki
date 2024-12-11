@@ -1,4 +1,4 @@
-### **File I/O in OOP (Object-Oriented Programming)**:
+
 File Input/Output (I/O) allows a program to read from or write to files. In OOP, file operations are often encapsulated in classes to make the code reusable and organized.
 
 
