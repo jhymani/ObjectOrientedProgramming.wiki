@@ -77,8 +77,6 @@ int main() {
     return 0;
 }
 ```
-![download](https://github.com/user-attachments/assets/b261b370-b74f-408f-8c58-ea06c35b5d06)
-
 ### **Summary**:
 - **Constructor**: Initializes objects, can be default, parameterized, or copied.
 - **Destructor**: Cleans up when the object is destroyed.
