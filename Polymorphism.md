@@ -1,9 +1,7 @@
-### **Polymorphism**:
-
 Polymorphism allows objects of different classes to be treated as objects of a common superclass. It enables a single function, method, or operator to work in different ways based on the object it is acting upon.
 
-1. **Compile-time Polymorphism (Static)**: Achieved using method overloading or operator overloading.
-2. **Run-time Polymorphism (Dynamic)**: Achieved using inheritance and virtual functions, where the method to be invoked is determined at runtime based on the object's type.
+1. ### **Compile-time Polymorphism (Static)**: Achieved using method overloading or operator overloading.
+2. ### **Run-time Polymorphism (Dynamic)**: Achieved using inheritance and virtual functions, where the method to be invoked is determined at runtime based on the object's type.
 
 ![types-of-polymorphism](https://github.com/user-attachments/assets/5e108665-3d19-4570-b07a-58f18f83e87a)
 
