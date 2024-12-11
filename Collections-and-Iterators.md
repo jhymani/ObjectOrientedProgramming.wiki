@@ -10,7 +10,7 @@ An iterator is an object that points to elements in a collection, allowing you t
 
 ---
 
-### Example of a Different Collection and Iterator:
+### Example of a Collection and Iterator:
 a **`set`** (a collection of unique values) and iterate over it using an iterator:
 
 ```
