@@ -1,5 +1,6 @@
 An **instance variable** is a variable that belongs to a specific instance (object) of a class. Each object of a class has its own copy of instance variables, allowing different objects to store their own state independently.
-![C++_OOPs_Example2](https://github.com/user-attachments/assets/d3db7cb8-32ee-4f11-9b48-09a648c93e1d)
+
+![VariablesinC-660x330](https://github.com/user-attachments/assets/1eec2780-95f0-4c1b-9d22-29310167864d)
 
 
 - Instance variables are declared within a class but outside any methods.
