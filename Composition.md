@@ -58,6 +58,5 @@ int main() {
 }
 ```
 
-### Breakdown:
 - **Composition**: The `Library` class *has* `Book` objects. Books are created and managed by the `Library`. The `Library` contains and controls the collection of `Book` objects.
 - **Ownership**: If the `Library` object is destroyed, the `Book` objects are destroyed with it, showing strong ownership.
