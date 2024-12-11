@@ -3,7 +3,7 @@ Design patterns in Object-Oriented Programming (OOP) are general, reusable solut
 ![1679742454813](https://github.com/user-attachments/assets/f5ae3e95-fc69-4673-b7e7-9c507e9b5016)
 
 
-1.**Creational Design Patterns**: deal with object creation mechanisms. They abstract the instantiation process to make a system independent of how objects are created, composed, and represented.
+1. **Creational Design Patterns**: deal with object creation mechanisms. They abstract the instantiation process to make a system independent of how objects are created, composed, and represented.
 
 Example:
 
@@ -116,19 +116,25 @@ The Adapter class translates the interface of Adaptee (which has a different met
 This allows Adaptee to be used where Target is required without modifying existing code.
 
 
-3. **Observer Pattern**
-The Observer pattern defines a one-to-many relationship, where changes in one object (the **subject**) trigger updates in other dependent objects (the **observers**).
+3. **Behavioral Design Patterns**
+Behavioral patterns deal with communication between objects and focus on how objects interact and perform tasks together. They abstract communication patterns between objects to increase flexibility.
 
-**Example (C++ Observer):**
+Example
 
+The Observer pattern defines a one-to-many dependency between objects, so when one object (subject) changes state, all its dependents (observers) are notified and updated automatically.
+
+Code Example:
 
 ```
 #include <iostream>
 #include <vector>
 using namespace std;
 
-// Forward declaration
-class Observer;
+// Observer interface
+class Observer {
+public:
+    virtual void update(int value) = 0;
+};
 
 // Subject class
 class Subject {
@@ -137,56 +143,53 @@ private:
     int state;
 
 public:
-    void attach(Observer* observer);
-    void notify();
-    void setState(int newState) {
-        state = newState;
-        notify();
+    void addObserver(Observer* observer) {
+        observers.push_back(observer);
     }
-    int getState() const {
-        return state;
+
+    void setState(int value) {
+        state = value;
+        notifyAllObservers();
+    }
+
+    void notifyAllObservers() {
+        for (Observer* observer : observers) {
+            observer->update(state);
+        }
     }
 };
 
-// Observer class
-class Observer {
+// Concrete Observers
+class ConcreteObserver1 : public Observer {
 public:
-    virtual void update() = 0;
+    void update(int value) override {
+        cout << "ConcreteObserver1: New State is " << value << endl;
+    }
 };
 
-// Concrete Observer
-class ConcreteObserver : public Observer {
-private:
-    Subject& subject;
-
+class ConcreteObserver2 : public Observer {
 public:
-    ConcreteObserver(Subject& subj) : subject(subj) {
-        subject.attach(this);
-    }
-    void update() override {
-        cout << "Observer updated with state: " << subject.getState() << endl;
+    void update(int value) override {
+        cout << "ConcreteObserver2: New State is " << value << endl;
     }
 };
-
-// Subject methods
-void Subject::attach(Observer* observer) {
-    observers.push_back(observer);
-}
-
-void Subject::notify() {
-    for (Observer* obs : observers) {
-        obs->update();
-    }
-}
 
 int main() {
     Subject subject;
-    ConcreteObserver observer1(subject);
-    ConcreteObserver observer2(subject);
 
-    subject.setState(10);  // Output: Observer updated with state: 10 (for both observers)
-    subject.setState(20);  // Output: Observer updated with state: 20 (for both observers)
+    // Create observers
+    ConcreteObserver1 observer1;
+    ConcreteObserver2 observer2;
+
+    // Register observers with the subject
+    subject.addObserver(&observer1);
+    subject.addObserver(&observer2);
+
+    // Change subject state and notify observers
+    subject.setState(10);
+    subject.setState(20);
 
     return 0;
 }
+
 ```
